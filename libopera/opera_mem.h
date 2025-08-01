@@ -85,11 +85,7 @@ INLINE
 uint8_t
 opera_mem_read8(uint32_t const addr_)
 {
-#if IS_BIG_ENDIAN
   return DRAM[addr_];
-#else
-  return DRAM[addr_ ^ 3];
-#endif
 }
 
 static
@@ -97,13 +93,7 @@ INLINE
 uint16_t
 opera_mem_read16(uint32_t const addr_)
 {
-#if IS_BIG_ENDIAN
-  uint32_t const addr = addr_;
-#else
-  uint32_t const addr = (addr_ ^ 2);
-#endif
-
-  return *((uint16_t const *)&DRAM[addr]);
+  return *((uint16_t const *)&DRAM[addr_]);
 }
 
 static
@@ -120,18 +110,12 @@ void
 opera_mem_write8(uint32_t const addr_,
                  uint8_t  const val_)
 {
-#if IS_BIG_ENDIAN
-  uint32_t const addr = addr_;
-#else
-  uint32_t const addr = (addr_ ^ 3);
-#endif
-
-  DRAM[addr] = val_;
-  if(!HIRESMODE || (addr < DRAM_SIZE))
+  DRAM[addr_] = val_;
+  if(!HIRESMODE || (addr_ < DRAM_SIZE))
     return;
-  DRAM[addr + 1*VRAM_SIZE] =
-    DRAM[addr + 2*VRAM_SIZE] =
-    DRAM[addr + 3*VRAM_SIZE] = val_;
+  DRAM[addr_ + 1*VRAM_SIZE] =
+    DRAM[addr_ + 2*VRAM_SIZE] =
+    DRAM[addr_ + 3*VRAM_SIZE] = val_;
 }
 
 static
@@ -140,13 +124,7 @@ void
 opera_mem_write16_base(uint32_t const addr_,
                        uint16_t const val_)
 {
-#if IS_BIG_ENDIAN
-  uint32_t const addr = addr_;
-#else
-  uint32_t const addr = (addr_ ^ 2);
-#endif
-
-  *((uint16_t*)&DRAM[addr]) = val_;
+  *((uint16_t*)&DRAM[addr_]) = val_;
 }
 
 static
@@ -155,18 +133,12 @@ void
 opera_mem_write16(uint32_t const addr_,
                   uint16_t const val_)
 {
-#if IS_BIG_ENDIAN
-  uint32_t const addr = addr_;
-#else
-  uint32_t const addr = (addr_ ^ 2);
-#endif
-
-  *((uint16_t*)&DRAM[addr]) = val_;
-  if(!HIRESMODE || (addr < DRAM_SIZE))
+  *((uint16_t*)&DRAM[addr_]) = val_;
+  if(!HIRESMODE || (addr_ < DRAM_SIZE))
     return;
-  *((uint16_t*)&DRAM[addr + 1*VRAM_SIZE]) =
-    *((uint16_t*)&DRAM[addr + 2*VRAM_SIZE]) =
-    *((uint16_t*)&DRAM[addr + 3*VRAM_SIZE]) = val_;
+  *((uint16_t*)&DRAM[addr_ + 1*VRAM_SIZE]) =
+    *((uint16_t*)&DRAM[addr_ + 2*VRAM_SIZE]) =
+    *((uint16_t*)&DRAM[addr_ + 3*VRAM_SIZE]) = val_;
 }
 
 static
